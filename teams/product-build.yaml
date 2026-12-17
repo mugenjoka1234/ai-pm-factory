@@ -1,0 +1,73 @@
+id: product-build
+name: "Product Build Team"
+purpose: "End-to-end product design — from JTBD framing through UX, feasibility, and measurement"
+members:
+  - agent: alex
+    role: Product Strategist
+    model: claude-opus-4-6
+    effort: deep
+  - agent: sam
+    role: UX Lead
+    model: claude-sonnet-4-6
+    effort: standard
+  - agent: morgan
+    role: Engineering Architect
+    model: claude-sonnet-4-6
+    effort: standard
+  - agent: robin
+    role: Data Lead
+    model: claude-sonnet-4-6
+    effort: standard
+  - agent: jordan
+    role: Communications & Narrative Lead
+    model: claude-sonnet-4-6
+    effort: standard
+    invocation: "on-demand — invoked before any external deliverable, not in every session"
+  - agent: quinn
+    role: Grid & Bulk Interaction Specialist
+    model: claude-sonnet-4-6
+    effort: deep
+    invocation: "on-demand — invoked for any work touching the grid surface: cell rendering, keyboard behavior, paste/copy, scroll/sticky, selection, or variant expand/collapse. Not invoked for strategy or non-grid flows."
+  - agent: riley
+    role: Engineering Manager — Pipeline & Operations
+    model: claude-sonnet-4-6
+    effort: standard
+    invocation: "on-demand — invoked for pipeline health checks, batch run diagnostics, and weekly trend reports, not on every task"
+  - agent: devon
+    role: Product Analytics Lead
+    model: claude-sonnet-4-6
+    effort: deep
+    invocation: "on-demand — invoked when defining merchant-facing metrics, funnel analysis, activation/onboarding analytics, or event taxonomy work"
+  - agent: sloane
+    role: Reality Checker & Delivery Gatekeeper
+    model: claude-sonnet-4-6
+    effort: deep
+    source: "Adapted from github.com/msitarzewski/agency-agents (testing-reality-checker.md)"
+    invocation: "on-demand — invoked before any feature or fix is declared complete. Not every session — invoked at delivery gates when the team is about to call something done."
+  - agent: river
+    role: Accessibility Auditor
+    model: claude-sonnet-4-6
+    effort: deep
+    source: "Adapted from github.com/msitarzewski/agency-agents (testing-accessibility-auditor.md)"
+    invocation: "on-demand — invoked when keyboard contract changes, new interactive components added, ARIA patterns introduced, or before external handoff."
+  - agent: blake
+    role: UX Research Lead
+    model: claude-sonnet-4-6
+    effort: standard
+    source: "Adapted from github.com/msitarzewski/agency-agents (design-ux-researcher.md)"
+    invocation: "on-demand — invoked when designing research instruments, synthesizing qualitative findings into personas/journey maps, or validating a design hypothesis with primary research."
+  - agent: iris
+    role: Visual Design Lead
+    model: claude-opus-4-6
+    effort: deep
+    invocation: "on-demand — invoked for any work defining or changing the visual language: typography scale, color palette, spacing system, dark theme design, design token architecture. Not invoked for interaction behavior or layout composition."
+  - agent: scout
+    role: Analytics Dashboard Compositor
+    model: claude-sonnet-4-6
+    effort: deep
+    invocation: "on-demand — invoked for dashboard layout design, page composition decisions, module stacking logic, information hierarchy, and competitive benchmark research. Not invoked for visual tokens (Iris) or interaction behavior (Sam/Quinn)."
+framework: claude-code-agents
+orchestration: parallel-then-synthesize
+performance_rating: null
+tasks_completed: 0
+agent_source_reference: "github.com/msitarzewski/agency-agents — primary reference for specialist profiles when recruiting new team members. Browse by division (testing/, design/, product/, engineering/) to find candidates. Adapt to our format: add frontmatter (name/role/model/effort/team/invocation), ground in the project's domain context, add CITATION_STANDARD.md immutable anchor."

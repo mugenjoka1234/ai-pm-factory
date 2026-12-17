@@ -1,0 +1,28 @@
+id: data-science
+name: "Data Science & ML Team"
+purpose: "Improve signal quality, extract latent patterns from session data, and make CES analysis statistically defensible"
+members:
+  - agent: yael
+    role: ML & NLP Engineer
+    model: claude-sonnet-4-6
+    effort: deep
+    focus: "Clustering algorithms, NLP signal extraction, feature engineering from event streams"
+  - agent: priya
+    role: Applied Data Scientist
+    model: claude-sonnet-4-6
+    effort: deep
+    focus: "Statistical validity of CES delta, confidence intervals, causal inference, sample size planning"
+  - agent: marcus
+    role: Behavioral Analytics Lead
+    model: claude-sonnet-4-6
+    effort: standard
+    focus: "Behavioral segmentation, session patterns, cross-session signals, leading indicators"
+  - agent: robin
+    role: Data Lead
+    model: claude-sonnet-4-6
+    effort: standard
+    focus: "Metric framework, instrumentation gaps, decision-oriented measurement design"
+framework: claude-code-agents
+orchestration: parallel-then-synthesize
+performance_rating: null
+tasks_completed: 0

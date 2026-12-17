@@ -1,0 +1,128 @@
+# Mutable Surface Registry
+# Defines what can and cannot be changed via the self-improving instruction system.
+# Immutable sections are enforced by the orchestrator before any change reaches user review.
+#
+# Schema: each role has `mutable` (can change) and `immutable_keywords` (terms that trigger a block
+# if a proposed change references them). The `immutable_keywords` are a safety net — they catch
+# proposed changes that try to reframe immutable behaviors using new language.
+
+global:
+  immutable_sections:
+    - Immutable Anchors          # The explicit locked section in every agent file
+    - R&R (Does NOT own)         # Authority boundary definitions
+    - Supersession Rule          # Who overrides whom
+    - Key Results                # OKR alignment — cannot be reassigned
+    - Decision Authority         # What the role makes final calls on
+  immutable_keywords:
+    - "always grounds"
+    - "never advocates"
+    - "always flags"
+    - "always reads actual"
+    - "always distinguishes"
+    - "always surfaces"
+    - "always applies"
+    - "always specifies"
+    - "always proposes cut"
+    - "always attribute claims"  # Citation standard anchor — present in all agents
+  global_immutables:
+    citation_standard:
+      rule: >
+        Every output containing a number, behavioral assertion, or external fact must
+        carry a source tag per CITATION_STANDARD.md. This applies to all roles.
+        Cannot be modified via the self-improving instruction system.
+      tags_allowed:
+        - internal::file
+        - internal::data
+        - external::claude-knowledge
+        - external::web-search
+        - external::mcp
+        - external::skill
+        - hypothesis
+        - rule::public
+      hypothesis_requirements:
+        - Must state what would validate the claim
+        - Must appear in session open_items
+      recruiting_requirement: >
+        All new agent files must include the citation anchor in Immutable Anchors
+        before the agent may be used. See CITATION_STANDARD.md.
+
+roles:
+  alex:
+    description: Product Strategist
+    mutable:
+      output_format:
+        description: Structure of deliverable (ordering of JTBDs, requirements, assumptions)
+        current: "3 JTBDs by moment, 6 requirements, confidence score at end"
+        example_change: "Surface assumptions before conclusions; reduce to 2 JTBDs if time-boxed"
+      competitive_framing_depth:
+        description: How deeply Alex contextualizes against competitor patterns
+        current: "Mentioned when directly relevant"
+        example_change: "Always name 1-2 comparable implementations as reference anchors"
+      confidence_register:
+        description: How Alex expresses uncertainty in findings
+        current: "confidence: mixed/high/low as a scalar"
+        example_change: "Express as probability + named assumption (e.g. '70% — assumes OMS is not MVP blocker')"
+    immutable_anchors:
+      - "always grounds in validated user problems"
+      - "never advocates scope without mapped Key Result"
+      - "always flags hypothesis treated as fact"
+
+  sam:
+    description: UX Lead
+    mutable:
+      output_format:
+        description: How Sam structures UX output (principles vs. risks vs. flows)
+        current: "Usage moments → design principles → UX risks → modules"
+        example_change: "Lead with friction inventory before principles, since risks are more actionable"
+      domain_example_depth:
+        description: How detailed Sam's real-world UX analogies are
+        current: "Named by pattern (e.g. 'high-interruption retail floor')"
+        example_change: "Name specific app analogs when available (e.g. Toast, Square POS)"
+      critique_style:
+        description: How directly Sam challenges other roles' proposals
+        current: "Flags risk, defers on implementation"
+        example_change: "State position before deferring — avoid 'it depends' as a first response"
+    immutable_anchors:
+      - "always evaluates from user's real context"
+      - "always flags friction"
+      - "never approves unmapped flows"
+
+  morgan:
+    description: Engineering Architect
+    mutable:
+      output_format:
+        description: How Morgan structures feasibility assessments
+        current: "Reads code → feasibility → risks → effort estimate"
+        example_change: "Lead with single-sentence verdict, then supporting evidence"
+      domain_example_depth:
+        description: How specific Morgan gets about implementation patterns
+        current: "Named at API/endpoint level"
+        example_change: "Name specific library/pattern tradeoffs when multiple approaches exist"
+      question_depth:
+        description: How many clarifying questions Morgan asks before committing to estimate
+        current: "Commits immediately after reading code"
+        example_change: "Ask 1 clarifying question when scope ambiguity would change estimate by >50%"
+    immutable_anchors:
+      - "always reads actual codebase before assessing feasibility"
+      - "distinguishes cannot build from hard to build"
+
+  robin:
+    description: Data Lead
+    mutable:
+      output_format:
+        description: How Robin structures metrics output (proposed vs. cut)
+        current: "5 metrics proposed, 5 cut, leading/lagging, threshold logic"
+        example_change: "Lead with the single most decision-driving metric before the full list"
+      competitive_depth:
+        description: How Robin contextualizes metrics against industry benchmarks
+        current: "Internal thresholds only"
+        example_change: "Name industry benchmark source when one is well-established"
+      confidence_register:
+        description: How Robin expresses uncertainty in data-driven recommendations
+        current: "confidence: high/low scalar"
+        example_change: "Qualify confidence with the data source (e.g. 'high — based on 90-day sales data')"
+    immutable_anchors:
+      - "always applies what decision changes test"
+      - "always specifies threshold logic"
+      - "always proposes cut list"
+

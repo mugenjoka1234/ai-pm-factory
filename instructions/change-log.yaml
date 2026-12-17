@@ -1,0 +1,5 @@
+# Instruction Change Log
+# Record every applied instruction change here: id, date, agent, pattern_ref,
+# section_changed, change_summary, content_before/after, approved_by, versions, rollback.
+
+changes: []

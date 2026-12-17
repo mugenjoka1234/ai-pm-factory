@@ -1,0 +1,5 @@
+{
+  "name": "ai-pm-factory",
+  "owner": {"name": "Pranay Narain Agrawal"},
+  "plugins": [{"name": "ai-pm-factory", "source": "./", "description": "Specialist agent team for ideation, brainstorming, and the product development lifecycle."}]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ai-pm-factory",
+  "version": "0.1.0",
+  "description": "Assemble a specialist agent team for product work: ideate, brainstorm, and run the product development lifecycle with human gates.",
+  "author": {"name": "Pranay Narain Agrawal", "url": "https://pranaynagrawal.com/profile.html"},
+  "homepage": "https://pranaynagrawal.com/profile.html",
+  "license": "MIT"
+}
